@@ -1,0 +1,24 @@
+/* Campaign page styles (served as a free static asset; see workers/fund/src/page.mjs) */
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2430;background:#f6f4ef}
+main{max-width:560px;margin:0 auto;background:#fff;min-height:100vh}
+.test{background:#fff3c4;color:#6b5200;font-size:13px;padding:6px 12px;text-align:center}
+.hero{position:relative}.hero img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#ddd}
+.layout-B .hero img{aspect-ratio:4/5}
+.over{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.over h1{margin:0;font-size:30px}.over .facts{color:#eee;margin:2px 0 0}
+.body{padding:14px 16px 28px}h1{margin:4px 0 2px;font-size:28px}.facts{color:#5b6472;margin:0 0 10px;font-size:15px}
+.msg{white-space:pre-wrap;margin:10px 0 14px}
+.goal progress{width:100%;height:10px;appearance:none;border:0;border-radius:6px;background:#eceae4;overflow:hidden;accent-color:#2f8f5b}
+.goal progress::-webkit-progress-bar{background:#eceae4}.goal progress::-webkit-progress-value{background:#2f8f5b}.goal progress::-moz-progress-bar{background:#2f8f5b}
+.goal p{margin:6px 0 14px;font-size:15px}
+.donate{border:1px solid #e3e0d8;border-radius:10px;padding:12px}.lbl{margin:0 0 8px;font-weight:600}
+.amts{display:flex;gap:8px;margin-bottom:10px}.amts button{flex:1}
+button{font:inherit;padding:12px 10px;border-radius:8px;border:0;background:#2f8f5b;color:#fff;font-weight:600;cursor:pointer;min-height:44px}
+button[disabled]{opacity:.6}
+.custom{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.custom label{width:100%;font-size:13px;color:#5b6472}
+.custom input{flex:1;font:inherit;padding:10px;border:1px solid #cfcac0;border-radius:8px;min-width:0}
+.err{color:#a32020;margin:8px 0 0}.flash{background:#e7f5ec;padding:8px 10px;border-radius:8px}
+.listing{color:#205f9e}.closed{font-weight:600}
+.fine{font-size:12px;color:#7a8290;margin-top:22px}
+#sim form{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}#sim .paybtn{flex:1 1 200px}
+#sim .secondary{background:#e9e6df;color:#1d2433}.fine a{color:#5b6472}

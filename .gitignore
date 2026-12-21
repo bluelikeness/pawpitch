@@ -1,0 +1,12 @@
+# Competition data: non-commercial use, no redistribution — never commit
+data/
+# model weights, embeddings, run outputs (re-creatable)
+models/
+outputs/
+site/
+__pycache__/
+# local Worker state and secrets
+.wrangler/
+.dev.vars
+.secrets*.json
+node_modules/

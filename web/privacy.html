@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · PawPitch</title>
+<meta name="robots" content="noindex">
+<style>
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#1d2433; max-width:720px; margin:0 auto; padding:24px 18px 48px; }
+  h1 { font-size:26px; margin:0 0 6px; } h2 { font-size:18px; margin:26px 0 6px; } .muted { color:#5b6577; font-size:14px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td, th { border:1px solid #e3e7ee; padding:6px 8px; text-align:left; vertical-align:top; }
+</style>
+</head>
+<body>
+<h1>Privacy notice</h1>
+<p class="muted">PawPitch is an independent prototype made for the Kaggle “PetFinder.my – AI Fur Good” hackathon. It is not an
+official PetFinder.my service. Last updated 21 December 2026.</p>
+
+<h2>In short</h2>
+<ul>
+  <li>The photo checker and the suggestions run <b>in your browser</b>. Your photos are not uploaded unless you publish a campaign page.</li>
+  <li>We record <b>anonymous usage events</b> to learn which share cards bring people to a pet's page. They contain no photos, names, text, links, IP addresses or device identifiers.</li>
+  <li>Campaign pages are <b>public</b> and are <b>deleted after 3 months</b>.</li>
+  <li>Donations on this demo are <b>simulated</b>. No real money moves and no card details are asked for.</li>
+  <li>No cookies, no advertising, no third-party trackers. Nothing is sold or shared for marketing.</li>
+</ul>
+
+<h2>What is stored, and for how long</h2>
+<table>
+  <tr><th>What</th><th>Details</th><th>Kept</th></tr>
+  <tr><td>Usage events from the coach page</td>
+      <td>Event type (e.g. card made, shared, downloaded), time rounded to the minute, a random campaign id made in your browser,
+      the risk band (low / mid / high), the card variant (layout, cover, size, message style), how it was shared, and the number of
+      suggestions and photos. Never the photos, the pet's name, the message text, links or anything about you.</td>
+      <td>While the demo runs</td></tr>
+  <tr><td>Campaign pages you publish</td>
+      <td>The pet's name, the facts line, the card message, an optional link to its PetFinder.my listing, and up to two photos
+      (resized to 800 px). The page is public to anyone with the link and is not listed by search engines.</td>
+      <td><b>3 months</b>, then the photos and text are deleted. You can delete it earlier on the <a href="./delete.html">delete page</a> with the delete code shown when you publish.</td></tr>
+  <tr><td>Visits to campaign pages</td>
+      <td>A visit counts only if the page was visible for 1.5 seconds. To count each visitor once per day we compute a one-way key
+      from the IP address and browser name with a secret; the IP address itself is never stored. Your browser remembers for the
+      current tab that it already counted the visit (session storage, not a cookie). Automated visits (link previews, crawlers)
+      are counted separately by type only.</td>
+      <td>Daily key: up to 2 days. Counts: while the demo runs</td></tr>
+  <tr><td>Simulated donations</td>
+      <td>Amount, time, which page and which card variant. No name, e-mail or card data.</td>
+      <td>While the demo runs</td></tr>
+  <tr><td>Abuse limits</td>
+      <td>How many pages or payment attempts came from the same one-way key in an hour.</td>
+      <td>2 days</td></tr>
+</table>
+
+<h2>Why</h2>
+<p>To run the campaign pages and to learn, with a bandit algorithm, which card layout and cover photo bring more real people
+to a pet's page. The counts are used in aggregate only.</p>
+
+<h2>Who processes it</h2>
+<p>The site runs on Cloudflare (Workers and D1 database), which handles network traffic, including IP addresses in transit,
+under its own privacy policy. The coach page loads the ONNX runtime from the jsDelivr CDN.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li>Use the coach without publishing: only the anonymous events above are sent.</li>
+  <li>Delete your campaign page at any time on the <a href="./delete.html">delete page</a> with its delete code.</li>
+  <li>Questions or removal requests: comment on the project's Kaggle Writeup.</li>
+</ul>
+<p class="muted"><a href="./">Back to the coach</a></p>
+</body></html>

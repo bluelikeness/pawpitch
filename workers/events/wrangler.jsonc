@@ -1,0 +1,14 @@
+// Event-log Worker (prototype). NOT deployed: deploying needs team approval and a privacy notice on the site.
+// Local test: npx wrangler d1 execute pawpitch-events --local --file schema.sql && npx wrangler dev --local
+{
+  "name": "pawpitch-events",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-16",
+  "d1_databases": [{ "binding": "DB", "database_name": "pawpitch-events", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "triggers": { "crons": ["17 * * * *"] },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://pawpitch.bluelikeness.workers.dev,http://127.0.0.1:8787",
+    "REDIRECT_HOSTS": "petfinder.my,www.petfinder.my",
+    "MAX_EVENTS_PER_CAMPAIGN": "500"
+  }
+}

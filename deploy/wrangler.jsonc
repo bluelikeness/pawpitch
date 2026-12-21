@@ -1,0 +1,10 @@
+// Old public demo address. Since 2026-12-22 (team decision) it only shows a notice pointing to the current site,
+// https://pawpitch-fund.bluelikeness.workers.dev (workers/fund). The week-5 static-asset config is kept in
+// wrangler.static-week5.jsonc.bak. Deploy: cd deploy && npx wrangler deploy
+{
+  "name": "pawpitch",
+  "main": "src/notice.js",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "preview_urls": false
+}

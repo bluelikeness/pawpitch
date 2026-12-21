@@ -1,0 +1,26 @@
+// PawPitch fundraising backend. Deployed 2026-12-21 (team: deploy, turn event collection on, free plan only,
+// simulated payments). Secrets (never in this file): STRIPE_WEBHOOK_SECRET (also signs simulated payments), LINK_SECRET,
+// CREATOR_CODE; STRIPE_SECRET_KEY (sk_test_ only) only if PAYMENTS_MODE is "stripe".
+// Locally they come from .dev.vars, which test/harness.mjs writes with throwaway values (and PAYMENTS_MODE for the test).
+{
+  "name": "pawpitch-fund",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-16",
+  "d1_databases": [{ "binding": "DB", "database_name": "pawpitch-fund", "database_id": "<your-d1-database-id>" }],
+  // Serves the coach page (site/) from the same origin, so the page can find /api/* without any cross-site setup.
+  "assets": {
+    "directory": "../../site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/api/*", "/p/*", "/img/*", "/stripe/*", "/sim/*", "/e", "/arms"]
+  },
+  "triggers": { "crons": ["17 * * * *"] },
+  "vars": {
+    "ALLOWED_ORIGINS": "",
+    "REDIRECT_HOSTS": "petfinder.my,www.petfinder.my",
+    "MAX_EVENTS_PER_CAMPAIGN": "500",
+    "PAYMENTS_MODE": "simulated", // no Stripe account (team 2026-12-21): test payment screen at /sim/checkout/<id>
+    "RETENTION_DAYS": "90" // campaign pages close and their photos + text are deleted after this (team, 2026-12-21)
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}

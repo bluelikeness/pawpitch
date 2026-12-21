@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2262%22 r=%2222%22 fill=%22%232f6fde%22/%3E%3Ccircle cx=%2226%22 cy=%2236%22 r=%229%22 fill=%22%232f6fde%22/%3E%3Ccircle cx=%2242%22 cy=%2222%22 r=%229%22 fill=%22%232f6fde%22/%3E%3Ccircle cx=%2258%22 cy=%2222%22 r=%229%22 fill=%22%232f6fde%22/%3E%3Ccircle cx=%2274%22 cy=%2236%22 r=%229%22 fill=%22%232f6fde%22/%3E%3C/svg%3E">
+<title>PawPitch — campaign coach (prototype)</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6577; --line:#e3e7ee; --bg:#f7f8fa; --card:#fff; --accent:#2f6fde;
+          --high:#b4441c; --mid:#9a6a00; --low:#2e7d4f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:20px 24px 8px; } header h1 { margin:0; font-size:22px; } header p { margin:4px 0 0; color:var(--muted); }
+  main { display:grid; grid-template-columns: minmax(320px, 420px) 1fr; gap:20px; padding:16px 24px 40px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  h2 { font-size:16px; margin:0 0 12px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 2px; }
+  input, select, textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  button { font:inherit; border:0; border-radius:8px; padding:9px 14px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.secondary { background:#eef2fb; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  #drop { border:2px dashed var(--line); border-radius:10px; padding:14px; text-align:center; color:var(--muted); margin-top:6px; }
+  #drop.over { border-color:var(--accent); }
+  .photos { display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:8px; margin-top:10px; }
+  .ph { position:relative; border:2px solid transparent; border-radius:8px; overflow:hidden; background:#eee; aspect-ratio:1; }
+  .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ph .n { position:absolute; left:4px; top:4px; background:rgba(0,0,0,.6); color:#fff; font-size:12px; border-radius:4px; padding:0 5px; }
+  .ph .a { position:absolute; right:4px; bottom:4px; background:rgba(255,255,255,.9); font-size:12px; border-radius:4px; padding:0 5px; }
+  .ph.cover { border-color:var(--ink); } .ph.best { border-color:var(--low); }
+  .status { color:var(--muted); font-size:13px; min-height:20px; margin-top:8px; }
+  .band { border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .band.high { background:#fbeee8; } .band.mid { background:#fdf5e1; } .band.low { background:#e8f5ee; }
+  .band .t { font-weight:600; font-size:17px; } .band .pct { float:right; font-size:24px; font-weight:700; }
+  .band.high .pct { color:var(--high); } .band.mid .pct { color:var(--mid); } .band.low .pct { color:var(--low); }
+  .sugg { border-top:1px solid var(--line); padding:12px 0; display:flex; gap:12px; align-items:flex-start; }
+  .sugg:first-of-type { border-top:0; }
+  .sugg .thumb { width:56px; height:56px; border-radius:6px; object-fit:cover; flex:none; }
+  .sugg .t { font-weight:600; } .sugg .b { color:var(--muted); font-size:14px; }
+  .tag { display:inline-block; font-size:11px; border-radius:10px; padding:1px 8px; margin-left:6px; vertical-align:middle; }
+  .tag.Estimated { background:#e6eefc; color:var(--accent); } .tag.May { background:#eef0f3; color:var(--muted); }
+  .combined { background:var(--bg); border-radius:8px; padding:10px 12px; margin-top:8px; font-weight:500; }
+  .src { color:var(--muted); font-size:12px; margin-top:14px; }
+  .empty { color:var(--muted); }
+  .privacy { font-size:12px; color:var(--muted); margin-top:6px; }
+  .setup { border:1px solid #f0d9a8; background:#fffaf0; border-radius:10px; padding:12px 14px; margin-top:10px; font-size:14px; }
+  .setup b { display:block; margin-bottom:4px; }
+  .setup .btns { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .bar { height:6px; background:var(--line); border-radius:3px; margin-top:6px; overflow:hidden; display:none; }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .2s; }
+  #shareCard { grid-column: 1 / -1; }
+  .share { display:grid; grid-template-columns:minmax(280px, 420px) 1fr; gap:20px; }
+  @media (max-width: 860px) { .share { grid-template-columns:1fr; } }
+  #card { width:100%; max-width:420px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .seg { display:flex; gap:6px; flex-wrap:wrap; } .seg label { display:flex; gap:4px; align-items:center; margin:0; color:var(--ink); font-size:14px; }
+  .seg input { width:auto; }
+  #copyStyles { margin-bottom:6px; } #copyStyles button { font-size:13px; padding:4px 10px; }
+  #copyStyles button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+  details.log { margin-top:14px; font-size:12px; color:var(--muted); } details.log pre { white-space:pre-wrap; background:var(--bg); padding:8px; border-radius:8px; max-height:220px; overflow:auto; }
+  footer { padding:0 24px 30px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PawPitch campaign coach</h1>
+  <p id="tagline">Prototype · everything runs in your browser — photos are never uploaded.</p>
+  <p class="privacy" id="collectNote" hidden>This demo records anonymous usage events (which card variant was made, shared or
+    opened; no photos, names or text) to learn which share cards work. Campaign pages you publish are public and are deleted
+    after 3 months. Donations are simulated. <a href="./privacy.html">Privacy notice</a></p>
+</header>
+<main>
+  <section class="card" id="form">
+    <h2>1 · The pet</h2>
+    <div class="row">
+      <div><label for="Name">Name</label><input id="Name" value="Milo"></div>
+      <div><label for="Type">Type</label><select id="Type"><option value="1">Dog</option><option value="2">Cat</option></select></div>
+    </div>
+    <div class="row3">
+      <div><label for="Age">Age (months)</label><input id="Age" type="number" min="0" value="4"></div>
+      <div><label for="Gender">Sex</label><select id="Gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Group</option></select></div>
+      <div><label for="Quantity">Pets in listing</label><input id="Quantity" type="number" min="1" value="1"></div>
+    </div>
+    <div class="row">
+      <div><label for="Breed1">Breed</label><select id="Breed1"></select></div>
+      <div><label for="Color1">Main colour</label><select id="Color1"></select></div>
+    </div>
+    <div class="row3">
+      <div><label for="MaturitySize">Size</label><select id="MaturitySize"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></div>
+      <div><label for="FurLength">Fur</label><select id="FurLength"><option value="1" selected>Short</option><option value="2">Medium</option><option value="3">Long</option></select></div>
+      <div><label for="Health">Health</label><select id="Health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></div>
+    </div>
+    <div class="row3">
+      <div><label for="Vaccinated">Vaccinated</label><select id="Vaccinated"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select></div>
+      <div><label for="Dewormed">Dewormed</label><select id="Dewormed"><option value="1" selected>Yes</option><option value="2">No</option><option value="3">Not sure</option></select></div>
+      <div><label for="Sterilized">Sterilised</label><select id="Sterilized"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select></div>
+    </div>
+    <div class="row3">
+      <div><label for="Fee">Adoption fee (RM)</label><input id="Fee" type="number" min="0" value="100"></div>
+      <div><label for="VideoAmt">Videos</label><input id="VideoAmt" type="number" min="0" value="0"></div>
+      <div><label for="RescuerListings">Your listings so far</label><input id="RescuerListings" type="number" min="1" value="3"></div>
+    </div>
+    <label for="State">State</label><select id="State"></select>
+    <label for="Description">Description</label>
+    <textarea id="Description" rows="3">Milo is a playful puppy rescued from a drain. Loves people and other dogs.</textarea>
+
+    <h2 style="margin-top:18px">2 · Photos <span style="font-weight:400;color:var(--muted);font-size:13px">(photo 1 = current cover)</span></h2>
+    <div id="drop">Drop photos here or <label for="files" style="display:inline;color:var(--accent);cursor:pointer">choose files</label>
+      <input id="files" type="file" accept="image/*" multiple hidden></div>
+    <div class="photos" id="photos"></div>
+    <div class="setup" id="setup" hidden></div>
+    <div class="status" id="status">Loading…</div>
+    <div class="bar" id="bar"><i></i></div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button id="run" disabled>Get suggestions</button>
+      <button id="clear" class="secondary">Clear photos</button>
+    </div>
+    <div class="privacy">The photo checker (~89 MB) downloads once and is kept by your browser for next time.</div>
+  </section>
+
+  <section class="card" id="result">
+    <h2>3 · Coach</h2>
+    <div id="out" class="empty">Add the pet's details and photos, then press “Get suggestions”.</div>
+  </section>
+
+  <section class="card" id="shareCard" hidden>
+    <h2>4 · Share card</h2>
+    <div class="share">
+      <div><canvas id="card" width="1080" height="1350" aria-label="share card preview"></canvas></div>
+      <div>
+        <label>Cover on the card</label>
+        <div class="seg"><label><input type="radio" name="cardCover" value="suggested" checked> Suggested photo</label>
+          <label><input type="radio" name="cardCover" value="original"> Current cover</label></div>
+        <label>Layout</label>
+        <div class="seg"><label><input type="radio" name="cardLayout" value="A"> Photo on top</label>
+          <label><input type="radio" name="cardLayout" value="B"> Full photo</label>
+          <label><input type="radio" name="cardSize" value="portrait" checked> 4:5</label>
+          <label><input type="radio" name="cardSize" value="square"> 1:1</label></div>
+        <label for="cardMsg">Card message <span style="font-weight:400">(filled in from your form — change it freely)</span></label>
+        <div class="seg" id="copyStyles" role="group" aria-label="Message ideas"></div>
+        <textarea id="cardMsg" rows="3" maxlength="240" placeholder="A line or two about this pet"></textarea>
+        <div class="privacy" id="copyNote"></div>
+        <div class="row">
+          <div><label for="cardCta">Button text</label><select id="cardCta">
+            <option>Adopt or sponsor</option><option>Help fund vet care</option><option>Meet me</option></select></div>
+          <div><label for="cardLink">Link shown on the card</label><input id="cardLink" placeholder="your listing or donation page"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button id="cardShare">Share</button><button id="cardDownload" class="secondary">Download PNG</button>
+        </div>
+        <div class="privacy" id="armNote"></div>
+        <div id="publish" hidden>
+          <label>Campaign page <span style="font-weight:400">(donations in Stripe test mode)</span></label>
+          <div class="row">
+            <div><label for="goal">Goal (RM)</label><input id="goal" inputmode="numeric" value="500" maxlength="5"></div>
+            <div><label for="listing">PetFinder.my listing link (optional)</label><input id="listing" placeholder="https://www.petfinder.my/pet/..."></div>
+          </div>
+          <label for="creatorCode">Creator code</label><input id="creatorCode" type="password" autocomplete="off">
+          <div style="display:flex;gap:8px;margin-top:8px"><button id="publishBtn" class="secondary">Create campaign page</button></div>
+          <div class="privacy">Publishing uploads the pet's name, facts line, card message and two small photos to a public page.
+            It closes and its photos and text are deleted after 3 months (or earlier with your delete code). <a href="./privacy.html">Privacy</a></div>
+          <div class="privacy" id="publishNote"></div>
+        </div>
+        <details class="log"><summary id="logSummary">What would be recorded (nothing is sent in this demo)</summary>
+          <p>To learn which cards help pets most, a deployed version would count these anonymous events. No photos, names,
+          text or links are included. In this demo they stay on this page.</p><pre id="eventLog">[]</pre></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Independent prototype for the Kaggle “PetFinder.my – AI Fur Good” hackathon; not an official PetFinder.my service. Models learned from the competition data; no listing data is included in this site. <a href="./NOTICE.txt">Notices</a> · <a href="./privacy.html">Privacy</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
