@@ -6,7 +6,7 @@ Writeup 초안 (9주차, 2026-12-21). Kaggle Writeup에 그대로 붙일 영어 
 
 # PawPitch: a campaign coach that helps rescuers raise money for the pets who need it most
 
-**Live system:** https://pawpitch-fund.bluelikeness.workers.dev · **Video (3 min):** [YOUTUBE] · **Notebook:** [KAGGLE NOTEBOOK] · **Code:** [GITHUB]
+**Live system:** https://pawpitch-fund.bluelikeness.workers.dev · **Video (3 min):** [YOUTUBE] · **Notebook:** [KAGGLE NOTEBOOK] · **Code:** https://github.com/bluelikeness/pawpitch
 
 ## The problem
 

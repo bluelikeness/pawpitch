@@ -5,8 +5,7 @@
 - 라이선스는 코드 MIT, 문서 CC BY 4.0이다.
 - 공개 전에 대회 데이터, 비밀값, 이메일을 빼고 누출 검사를 한다.
 
-**상태:** 올리기 직전까지 준비를 마쳤다. 공개 사본을 만들었고, 누출 검사를 통과했고, 로컬 커밋 1개를 만들었다.
-아직 GitHub에는 아무것도 올리지 않았다. 이 PC의 `gh` 로그인 토큰이 만료돼서 팀이 다시 로그인해야 한다(4절).
+**상태: 공개됨(2026-12-22)** — https://github.com/bluelikeness/pawpitch . 팀이 `gh` 로그인을 마친 뒤 올렸다. 올린 뒤 확인 결과는 6절에 있다.
 
 ## 1. 구조
 
@@ -99,3 +98,20 @@ gh repo create bluelikeness/pawpitch --public --source . --remote origin --push 
 1. 작업 폴더에서 `python -I src/export_public_repo.py`를 돌린다. 반드시 통과해야 한다.
 2. `cd ../pawpitch-public && git add -A && git commit`
 3. `git push`
+
+## 6. 올린 결과와 확인 (2026-12-22)
+
+- **만든 명령:** 올리기 직전에 누출 검사를 다시 돌려 통과했다. 그다음 `gh repo create bluelikeness/pawpitch --public --source . --remote origin --push`로 만들었다.
+- **비용:** $0(공개 저장소).
+
+| 확인 | 결과 |
+|---|---|
+| 공개 여부 | `PUBLIC`. 로그인 없이 저장소 페이지 200 |
+| 라이선스 인식 | GitHub가 **MIT License**(`LICENSE`)로 인식. 저장소 페이지에 "MIT license" 표시 |
+| 문서 라이선스 | `LICENSE-docs`(CC BY 4.0) 공개 주소 200 |
+| 올라간 파일 | 95개. 로컬 커밋의 파일 목록과 정확히 같음 |
+| 데이터·가중치·결과·비밀값 | `data/`, `models/`, `outputs/`, `site/`, .csv/.pkl/.npz/.onnx/.jpg/.png/.zip, `.secrets*`, `.dev.vars`, `CLAUDE.md`, 검사 스크립트 모두 0개. `/tree/main/data`는 404 |
+| README | 저장소 첫 화면에 보임. "competition data is not in this repository" 문장 포함 |
+| 커밋 작성자 이메일 | 2개 커밋 모두 `bluelikeness@users.noreply.github.com` |
+
+- Writeup 초안의 Code 칸에 https://github.com/bluelikeness/pawpitch 를 넣었다.
