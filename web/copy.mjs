@@ -34,3 +34,14 @@ export function combinedLine(risk, combined, nEstimated) {
 }
 
 export const SOURCE_LINE = "Estimated from ~15,000 past PetFinder.my listings, comparing listings within the same rescuer. Associations, not guarantees.";
+
+// Shown under the risk when the rescuer has followed an estimated suggestion (cover photo, fee waiver): the headline
+// moves only by the same within-rescuer estimate the suggestion promised, never by the larger cross-rescuer jump.
+const LEVER = { cover: "new cover photo", fee: "fee waived" };
+export function appliedLine(start, shown, range, applied) {
+  if (!applied || !applied.length) return null;
+  const what = applied.map((o) => LEVER[o.key] || o.key).join(" + ");
+  const r = range ? ` (range ${Math.round(100 * range[0])}–${Math.round(100 * range[1])}%)` : "";
+  return `Was ${Math.round(100 * start)}% before your changes (${what}). Now about ${Math.round(100 * shown)}%${r}, `
+    + "using the same estimate as the suggestion.";
+}

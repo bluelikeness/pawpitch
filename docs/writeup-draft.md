@@ -16,7 +16,8 @@ I fundraise for first, and what should the post look like?*
 PawPitch is a free web tool for rescuers and shelters. It does four things:
 1. **Scores long-stay risk:** how likely a listing is to wait 100+ days, so rescuers start early for those pets.
 2. **Coaches the listing.** It says which photo to use as the cover and whether waiving the fee (and funding it
-   with a campaign) is likely to help. Numbers are shown only where the evidence holds within the same rescuer.
+   with a campaign) is likely to help. Numbers are shown only where the evidence holds within the same rescuer. When the rescuer follows a suggestion,
+   the risk moves by that same estimate, not by the larger raw model change.
 3. **Makes a share card and a campaign page.** It produces a 4:5 or 1:1 image card, a message written from fixed
    templates (no LLM) that the rescuer can edit, and a tracked link to a donation page for that pet.
 4. **Learns which card variant works.** A bandit picks the card layout and cover photo for each share and learns

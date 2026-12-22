@@ -119,5 +119,35 @@ export function createScorer(model) {
     return { risk: base, suggestions: out, combined_risk: Math.max(base - sure / 100, 0.01), combined_delta_pp: sure };
   }
 
-  return { features, rawScore, risk, appeal, suggest };
+  // Headline risk after the rescuer follows a numeric suggestion (week 11).
+  // The plain model risk moves a lot when the cover or fee changes (74% -> 56% for one cover swap), because the
+  // cross-rescuer model also picks up who takes good photos. The coach only claims the within-rescuer estimate
+  // (about 2 pts for that swap), so for the two estimated levers we show:
+  //   risk(listing with the original cover and fee) - within-rescuer estimate for each lever applied.
+  // origin = { fee, cover } as the rescuer first entered them (cover = embedding of the original cover photo).
+  // Everything else (age, breed, description, number of photos, ...) still moves the risk through the model.
+  function assess(pet, photoEmbs = [], origin = {}) {
+    const s = suggest(pet, photoEmbs);
+    const cal = model.coach.calibration;
+    const cover = photoEmbs[0] || null;
+    const oFee = Number(origin.fee) > 0 ? Number(origin.fee) : Number(pet.Fee);
+    const oCover = origin.cover && photoEmbs.includes(origin.cover) ? origin.cover : cover;
+    const applied = [];
+    const add = (key, size) => {
+      const c = cal[key].fe, a = 100 * c.lo * size, b = 100 * c.hi * size;
+      applied.push({ key, delta_pp: 100 * c.per_unit * size, range_pp: [Math.min(a, b), Math.max(a, b)] });
+    };
+    if (oFee > 0 && Number(pet.Fee) === 0) add("fee", 1);
+    if (cover && oCover && cover !== oCover) add("cover", (appeal(cover) - appeal(oCover)) / 10);
+    if (!applied.length) return { ...s, model_risk: s.risk, start_risk: s.risk, applied, risk_range: null };
+    const start = risk({ ...pet, Fee: oFee }, oCover);
+    const sum = (f) => applied.reduce((t, o) => t + f(o), 0) / 100;
+    const shown = Math.min(Math.max(start - sum((o) => o.delta_pp), 0.01), 0.99);
+    const range = [Math.max(start - sum((o) => o.range_pp[1]), 0.01), Math.min(Math.max(start - sum((o) => o.range_pp[0]), 0.01), 0.99)];
+    const sure = s.suggestions.filter((o) => !o.uncertain).reduce((t, o) => t + o.delta_pp, 0);
+    return { ...s, model_risk: s.risk, risk: shown, start_risk: start, applied, risk_range: range,
+      combined_risk: Math.max(shown - sure / 100, 0.01), combined_delta_pp: sure };
+  }
+
+  return { features, rawScore, risk, appeal, suggest, assess };
 }

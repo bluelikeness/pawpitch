@@ -1,6 +1,6 @@
 import { createScorer } from "./pawpitch-score.mjs";
 import { createClip, CLIP_URL_DEFAULT, CLIP_BYTES_APPROX, isModelCached } from "./clip.mjs";
-import { riskBand, describe, combinedLine, SOURCE_LINE } from "./copy.mjs";
+import { riskBand, describe, combinedLine, appliedLine, SOURCE_LINE } from "./copy.mjs";
 import { connectionInfo, shouldAsk, estimateSeconds, humanTime, MB } from "./first-visit.mjs";
 import { renderCard, shareCard, factsLine } from "./share-card.mjs";
 import { cardCopy } from "./card-copy.mjs";
@@ -113,7 +113,12 @@ async function addFiles(files) {
 
 function run() {
   const t0 = performance.now();
-  const s = state.scorer.suggest(pet(), state.photos.map((p) => p.emb));
+  const p = pet(), embs = state.photos.map((ph) => ph.emb);
+  // origin = fee and cover as first entered; following a suggestion is then scored with its own estimate (assess)
+  const o = (state.origin ||= { fee: p.Fee, cover: embs[0] || null });
+  if (p.Fee > 0) o.fee = p.Fee;
+  if (!o.cover || !embs.includes(o.cover)) o.cover = embs[0] || null;
+  const s = state.scorer.assess(p, embs, o);
   state.lastSuggestMs = performance.now() - t0;
   state.lastResult = s;
   const band = riskBand(s.risk);
@@ -129,10 +134,11 @@ function run() {
       <div class="b">${esc(d.body)}</div>${btn}</div></div>`;
   }).join("");
   const comb = combinedLine(s.risk, s.combined_risk, nEst);
+  const applied = appliedLine(s.start_risk, s.risk, s.risk_range, s.applied);
   $("out").className = "";
   $("out").innerHTML = `<div class="band ${band.level}"><span class="pct">${Math.round(100 * s.risk)}%</span>
       <div class="t">${band.title}</div><div>${band.body}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">
-      Long-stay risk: chance a listing like this waits 100+ days.</div></div>
+      Long-stay risk: chance a listing like this waits 100+ days.</div>${applied ? `<div class="applied">${esc(applied)}</div>` : ""}</div>
     ${items || '<p class="empty">No changes stand out — this listing already looks strong.</p>'}
     ${comb ? `<div class="combined">${comb}</div>` : ""}
     <div class="src">${SOURCE_LINE}</div>`;
