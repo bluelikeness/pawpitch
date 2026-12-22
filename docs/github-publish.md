@@ -97,7 +97,9 @@ gh repo create bluelikeness/pawpitch --public --source . --remote origin --push 
 
 1. 작업 폴더에서 `python -I src/export_public_repo.py`를 돌린다. 반드시 통과해야 한다.
 2. `cd ../pawpitch-public && git add -A && git commit`
-3. `git push`
+3. `git -c credential.helper= -c "credential.helper=!gh auth git-credential" push`
+   - 이 PC의 git은 GitHub CLI 로그인을 자동으로 쓰지 않는다. 그래서 이 명령에서만 그 로그인을 쓰게 한다.
+   - 전역 git 설정은 바꾸지 않는다.
 
 ## 6. 올린 결과와 확인 (2026-12-22)
 
@@ -112,6 +114,6 @@ gh repo create bluelikeness/pawpitch --public --source . --remote origin --push 
 | 올라간 파일 | 95개. 로컬 커밋의 파일 목록과 정확히 같음 |
 | 데이터·가중치·결과·비밀값 | `data/`, `models/`, `outputs/`, `site/`, .csv/.pkl/.npz/.onnx/.jpg/.png/.zip, `.secrets*`, `.dev.vars`, `CLAUDE.md`, 검사 스크립트 모두 0개. `/tree/main/data`는 404 |
 | README | 저장소 첫 화면에 보임. "competition data is not in this repository" 문장 포함 |
-| 커밋 작성자 이메일 | 2개 커밋 모두 `bluelikeness@users.noreply.github.com` |
+| 커밋 작성자 이메일 | 모든 커밋이 `bluelikeness@users.noreply.github.com` |
 
 - Writeup 초안의 Code 칸에 https://github.com/bluelikeness/pawpitch 를 넣었다.
