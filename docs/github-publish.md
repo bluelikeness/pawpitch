@@ -117,3 +117,27 @@ gh repo create bluelikeness/pawpitch --public --source . --remote origin --push 
 | 커밋 작성자 이메일 | 모든 커밋이 `bluelikeness@users.noreply.github.com` |
 
 - Writeup 초안의 Code 칸에 https://github.com/bluelikeness/pawpitch 를 넣었다.
+
+## 업데이트 기록
+
+### 2026-12-23: 위험 % 표시 수정 올림 (팀 결정)
+- **올리기 전:** `python -I src/export_public_repo.py`를 다시 돌려 통과했다(exit 0, 98파일).
+  - 대회 ID 35,998개, 소개글 18,951개, 비밀값 7개 대조에서 걸린 것은 0개다.
+  - 이름 후보 목록은 일반 영어 단어뿐이었다(검토용).
+- **커밋과 올리기:** `494bac5` "Keep the headline risk consistent with the coach's estimates", main에 push했다.
+  - 바뀐 파일: `web/pawpitch-score.mjs`, `web/copy.mjs`, `web/app.mjs`, `web/index.html`
+  - 새 파일: `web/test/risk_display.mjs`, `docs/risk-display-fix.md`, `docs/video-photos.md`
+  - 문서 갱신: coach-copy-principles, video-script, writeup-draft
+  - 사진 파일(`video/`)은 올라가지 않는다.
+- **공개 페이지 확인:**
+
+| 확인 | 결과 |
+|---|---|
+| 공개 여부, 라이선스 | PUBLIC, MIT |
+| 최신 커밋과 작성자 | `494bac5`, `bluelikeness@users.noreply.github.com` |
+| 원격 파일 목록 | 로컬 98개와 정확히 같음 |
+| 데이터·비밀값 파일 | 0개, `/tree/main/data` 404 |
+| 새 코드·문서 원문 | `web/pawpitch-score.mjs`, `web/test/risk_display.mjs`, `docs/risk-display-fix.md`를 raw 주소에서 받아 로컬과 바이트 단위로 같음 |
+| 문서 페이지 | `docs/risk-display-fix.md` 페이지 200 |
+
+- 이 기록 자체도 같은 절차로 한 번 더 올렸다(아래 커밋).

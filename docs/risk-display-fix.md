@@ -57,7 +57,7 @@
 - 공개 점검(`python -I workers/fund/test/public_check.py`, 실제 Chrome 전체 흐름)을 통과했다. 페이지 오류는 0건이고, 시험 행은 지웠다.
 - 영상 사진은 공개 주소에 넣지 않았다. 넣으면 이벤트가 기록되기 때문이다. 대신 같은 빌드를 로컬에서 확인했다.
 
-## 5. 남은 일
+## 5. 공개 GitHub
 
-- 공개 GitHub(bluelikeness/pawpitch)에는 이번 수정이 아직 올라가지 않았다. 올리려면 `docs/github-publish.md` 절차를 따른다.
+- 2026-12-23: 공개 GitHub(bluelikeness/pawpitch)에 올렸다(커밋 494bac5). 누출 검사를 통과했고 공개 페이지에서 확인했다. 기록: docs/github-publish.md "업데이트 기록".
 - Kaggle Notebook은 모델 자체를 바꾸지 않았으므로 영향이 없다.
